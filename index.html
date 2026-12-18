@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta name="google-site-verification" content="PwJ0nyl-6H_vSbWSmrAgHTCQ-6bdeM3oTfoN-B7mRrw">
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4915768b-dc83-4452-a253-bf988a567b4d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090c">
+  <title>ROKUJIN Community | Six Souls, One Unity</title>
+  <meta name="description" content="Discover ROKUJIN, a community built on respect, clarity, and mutual understanding. Explore our members, announcements, community values, and Six Souls philosophy.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://rokujinfamily.netlify.app/">
+  <meta property="og:site_name" content="ROKUJIN">
+  <meta property="og:url" content="https://rokujinfamily.netlify.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ROKUJIN Community | Six Souls, One Unity">
+  <meta name="twitter:description" content="A community built on respect, clarity, and mutual understanding. Discover the Six Souls of ROKUJIN.">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <!-- Open Graph / Social Meta Tags -->
+  <meta property="og:title" content="ROKUJIN | Six Souls · One Unity">
+  <meta property="og:description" content="A group built on respect, clarity, and mutual understanding. A place to communicate properly, stay composed, and grow together.">
+  <meta property="og:type" content="website">
+  <!-- Favicon Kanji 六 -->
+  <link id="rokujinFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090c'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%23d52b3a' stroke-width='2'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-weight='900' font-size='34' fill='%23ff4657' text-anchor='middle'%3E%E5%85%AD%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ROKUJIN",
+    "url": "https://rokujinfamily.netlify.app/",
+    "description": "A community built on respect, clarity, and mutual understanding.",
+    "sameAs": ["https://discord.gg/K56ee5HeP"]
+  }
+  </script>
+  <style>
+    :root{--bg:#09090c;--panel:#121217;--panel2:#19191f;--red:#d52b3a;--red2:#ff4657;--text:#f4f2f2;--muted:#aaa5ad;--line:#29262d;--green:#23a55a}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6;position:relative;isolation:isolate}
+    /* Animated dark-fantasy atmosphere */
+    body:before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 18% 28%,#68131d38,transparent 32%),radial-gradient(ellipse at 82% 68%,#9c17252b,transparent 30%),radial-gradient(ellipse at 52% 48%,#29202c55,transparent 42%);background-size:140% 140%;animation:ambientDrift 24s ease-in-out infinite alternate}
+    body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.22;background-image:radial-gradient(2px 2px at 12% 82%,#ff6974 98%,transparent),radial-gradient(1.5px 1.5px at 28% 66%,#ff4657 98%,transparent),radial-gradient(2px 2px at 72% 91%,#ff6974 98%,transparent),radial-gradient(1px 1px at 88% 42%,#ff4657 98%,transparent),radial-gradient(1.5px 1.5px at 54% 18%,#ff6974 98%,transparent);background-size:370px 430px;animation:embers 18s linear infinite}
+    @keyframes ambientDrift{0%{transform:translate3d(-2%,1%,0) scale(1)}100%{transform:translate3d(2%,-1%,0) scale(1.08)}}
+    @keyframes embers{0%{background-position:0 0;opacity:.12}50%{opacity:.28}100%{background-position:0 -430px;opacity:.12}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+    /* ROKUJIN branded loading screen */
+    #rokujinLoader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(ellipse at center,#2a0b12 0%,#100c12 42%,#07070a 100%);opacity:1;visibility:visible;transition:opacity .95s ease,visibility .95s ease}
+    #rokujinLoader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-inner{display:flex;flex-direction:column;align-items:center;gap:17px;text-align:center;padding:24px}
+    /* Lightweight loader: retain the original double-ring emblem with compositor-friendly motion. */
+    .loader-emblem{width:112px;height:112px;display:grid;place-items:center;position:relative;border:1px solid #a83240;border-radius:50%;box-shadow:0 0 14px #d52b3a33,inset 0 0 14px #d52b3a18}
+    .loader-emblem:before,.loader-emblem:after{content:"";position:absolute;inset:-9px;border:1px solid #d52b3a66;border-radius:50%;animation:orbitRing 12s linear infinite;transform:translateZ(0)}
+    .loader-emblem:after{inset:-17px;border-color:#d52b3a33;animation-direction:reverse;animation-duration:19s}
+    .loader-kanji{font-size:58px;font-weight:900;line-height:1;color:#ff4657;text-shadow:0 0 10px #ff465766}
+    .loader-name{font-size:22px;font-weight:900;letter-spacing:7px;margin-left:7px}
+    .loader-name span{color:#ff4657}
+    .loader-caption{font-size:10px;letter-spacing:4px;color:#aaa5ad;text-transform:uppercase}
+    .loader-track{width:150px;height:2px;background:#ffffff18;overflow:hidden;border-radius:9px;margin-top:5px}
+    .loader-track:after{content:"";display:block;width:42%;height:100%;background:#ff4657;animation:loaderProgress 2.2s ease-in-out infinite}
+    @keyframes orbitRing{to{transform:translateZ(0) rotate(360deg)}}
+    @keyframes loaderProgress{0%{transform:translate3d(-110%,0,0)}100%{transform:translate3d(350%,0,0)}}
+    #rokujinLoader.is-paused *{animation-play-state:paused!important}
+    @media(prefers-reduced-motion:reduce){#rokujinLoader,.loader-emblem:before,.loader-emblem:after,.loader-track:after{animation:none!important;transition:none!important}}
+
+    /* Direction-aware scroll reveal: fade up while scrolling down, fade down while scrolling up */
+    .reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+    html[data-scroll-direction="up"] .reveal{transform:translate3d(0,-22px,0)}
+    .reveal.visible{opacity:1;transform:translate3d(0,0,0)}
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;will-change:auto}}
+
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,90%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#09090ceF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:3px}.brand span{color:var(--red2)}
+    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}.navlinks a:hover{color:white}
+    .language-control{display:flex;align-items:center}.language-control select{background:#151219;color:var(--text);border:1px solid #54212a;border-radius:8px;padding:9px 10px;font:inherit;font-size:13px;min-height:40px;outline:none}.language-control select:focus{border-color:var(--red2);box-shadow:0 0 0 2px #d52b3a33}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:8px;cursor:pointer}
+    .hero{min-height:590px;display:grid;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 78% 45%,#74192355,transparent 38%),linear-gradient(120deg,#0b0b0fdd,#111016e8 65%,#1b0b10dd);background-size:180% 180%;animation:heroGlow 16s ease-in-out infinite alternate}
+    @keyframes heroGlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+    .hero:after{content:"六";position:absolute;right:8%;top:50%;transform:translateY(-50%);font-size:clamp(300px,38vw,500px);font-weight:900;color:#ffffff08;line-height:1;pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:650px;padding:90px 0}.eyebrow{color:var(--red2);font-size:12px;font-weight:bold;letter-spacing:4px;text-transform:uppercase}
+    h1{font-size:clamp(48px,9vw,90px);line-height:.98;letter-spacing:2px;margin:18px 0}.hero p{max-width:520px;color:#c4bec7;font-size:17px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:13px 20px;border-radius:8px;font-weight:bold;font-size:14px;border:1px solid var(--red);transition:filter .2s,transform .2s}
+    .primary{background:var(--red);color:white}.secondary{background:transparent;color:white;border-color:#5a535d}.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+
+    /* Discord Live Status Widget */
+    .discord-status-box{margin-top:28px;background:rgba(18,18,23,.85);border:1px solid #3c262c;border-radius:14px;padding:16px 20px;max-width:440px;backdrop-filter:blur(8px);box-shadow:0 10px 28px #0006}
+    .discord-status-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .discord-server-info{display:flex;align-items:center;gap:12px}
+    .discord-dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex-shrink:0;animation:pulseGreen 2s infinite}
+    @keyframes pulseGreen{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+    .discord-title{font-size:14px;font-weight:bold;color:var(--text);line-height:1.2}
+    .discord-online{font-size:12px;color:var(--muted);margin-top:2px}
+    .discord-avatars{display:flex;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);gap:6px;flex-wrap:wrap}
+    .discord-avatar{width:26px;height:26px;border-radius:50%;border:1px solid #4b3238;object-fit:cover;background:var(--panel2)}
+    .discord-more{font-size:11px;color:var(--muted);margin-left:4px}
+
+    section{padding:78px 0}.section-head{max-width:650px;margin-bottom:30px}.section-head h2{font-size:clamp(28px,5vw,42px);margin:8px 0}.section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .25s,transform .25s}.card:hover{border-color:#4b3238;transform:translateY(-2px)}.card .symbol{font-size:25px;color:var(--red2)}.card h3{margin:12px 0 6px}.card p{color:var(--muted);margin:0;font-size:14px}
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.quote{border-left:3px solid var(--red);padding:18px 22px;background:var(--panel);color:#ded9df;border-radius:0 12px 12px 0;white-space:pre-line}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:var(--panel2);padding:16px;border-radius:10px;text-align:center}.stat strong{display:block;font-size:25px;color:var(--red2)}.stat span{font-size:12px;color:var(--muted)}
+
+    .org-tree{display:flex;flex-direction:column;align-items:center;gap:0}.org-node{position:relative;background:linear-gradient(145deg,#19151c,#100f14);border:1px solid #3b3039;border-radius:14px;padding:18px 20px;text-align:center;min-width:210px;max-width:100%;box-shadow:0 10px 28px #0005}.org-node.owner{border-color:#9d303d;box-shadow:0 0 26px #d52b3a22}.org-node .org-rank{display:block;color:var(--red2);font-size:10px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.org-node strong{display:block;font-size:17px;margin-top:5px}.org-node small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.org-connector{width:1px;height:30px;background:linear-gradient(var(--red),#51404a);position:relative}.org-connector:after{content:"";position:absolute;bottom:0;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--red2);box-shadow:0 0 10px var(--red2)}.org-admins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;position:relative}.org-admin{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 12px;text-align:center;position:relative}.org-admin:before{content:"";position:absolute;top:-16px;left:50%;height:15px;width:1px;background:#6b3039}.org-admin .org-symbol{font-size:22px;color:var(--red2)}.org-admin-heading{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;margin:7px auto 3px}.org-admin-heading strong{display:block;margin:0;min-width:0;overflow-wrap:anywhere}.org-avatar{display:block;flex:0 0 44px;width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid #71313d;background:#0c0b10;box-shadow:0 3px 12px #0008}.org-avatar[hidden]{display:none}.org-admin small{color:var(--muted);font-size:11px;letter-spacing:1px}.org-branches{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:14px;width:min(680px,100%);margin-top:0}.org-branches .org-node{min-width:0;width:100%}.ally-card{align-self:start;min-width:0;width:100%;cursor:pointer;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s}.ally-card.is-expanded{border-color:#8e3544;box-shadow:0 0 24px #d52b3a20;transform:translateY(-2px);outline:none}.ally-card .ally-summary{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.ally-card .ally-summary strong{margin:5px 0 0}.ally-card .ally-hint{display:block;color:#8f8791;font-size:10px;margin-top:8px;letter-spacing:.5px}.ally-details{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s ease,opacity .25s ease,margin .32s ease;margin-top:0}.ally-details-inner{overflow:hidden;min-height:0}.ally-card.is-expanded .ally-details{grid-template-rows:1fr;opacity:1;margin-top:14px}.ally-logo{display:block;width:100%;height:124px;object-fit:contain;border-radius:10px;margin:0 auto 10px;background:linear-gradient(135deg,#0c0b10,#21151d);border:1px solid #3b3039;padding:10px}.ally-description{display:block;color:var(--muted);font-size:12px;line-height:1.6;margin:0 auto;max-width:38ch}.ally-visit{display:inline-block;margin-top:10px;color:var(--red2);font-size:11px;font-weight:700;letter-spacing:1px}.org-caption{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+    @media(max-width:720px){.org-admins{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.org-admin{padding:15px 8px}.org-branches{grid-template-columns:1fr}.org-node{min-width:190px}}
+
+    .member-count{display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(120deg,#1d0c11,#121217 70%);border:1px solid #54212a;border-radius:16px;padding:28px 32px}.member-number{font-size:clamp(48px,9vw,76px);line-height:1;font-weight:900;color:var(--red2);letter-spacing:2px;text-shadow:0 0 24px #d52b3a55}.member-copy{max-width:560px}.member-copy h3{margin:0 0 6px;font-size:22px}.member-copy p{margin:0;color:var(--muted);font-size:14px}.rules-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 18px}.rule span{color:var(--red2);font-weight:900;letter-spacing:2px;font-size:13px}.rule p{margin:0;font-size:14px}.motto{margin-top:24px}.join{background:linear-gradient(120deg,#230d12,#111016 70%);border:1px solid #54212a;border-radius:18px;padding:36px;text-align:center}.join p{color:#c4bec7;max-width:560px;margin:8px auto 22px}
+
+    /* FAQ Accordion */
+    .faq-list{display:grid;gap:12px;max-width:820px}
+    details.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .25s}
+    details.faq-item[open]{border-color:#54212a}
+    details.faq-item summary{list-style:none;padding:18px 22px;font-weight:bold;font-size:15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;user-select:none}
+    details.faq-item summary::-webkit-details-marker{display:none}
+    details.faq-item summary:after{content:"+";color:var(--red2);font-size:20px;font-weight:900;transition:transform .25s}
+    details.faq-item[open] summary:after{transform:rotate(45deg)}
+    details.faq-item .faq-answer{padding:0 22px 18px;color:var(--muted);font-size:14px;border-top:1px solid #1e1c22;padding-top:14px}
+
+    /* Back to Top: compact, bottom-right, shown only near the page end */
+    #backToTop{position:fixed;right:18px;left:auto;bottom:calc(88px + env(safe-area-inset-bottom));z-index:20;width:36px;height:36px;border-radius:50%;background:var(--panel2);border:1px solid #54212a;color:var(--red2);font-size:17px;font-weight:bold;display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s,background .2s;box-shadow:0 8px 24px #0008}
+    #backToTop.show{opacity:1;visibility:visible;transform:translateY(0)}
+    #backToTop:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:720px){.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#0d0d12;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.navlinks.open{display:flex}.menu{display:block}.hero{min-height:540px}.hero-content{padding:70px 0}.grid{grid-template-columns:1fr}.rules-list{grid-template-columns:1fr}.about{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}section{padding:58px 0}.join{padding:28px 18px}.member-count{align-items:flex-start;flex-direction:column;padding:24px}#backToTop{right:14px;left:auto;bottom:calc(86px + env(safe-area-inset-bottom));width:34px;height:34px;font-size:16px}}
+
+
+    /* Mobile optimization layer: keeps the original desktop design intact */
+    html{scroll-padding-top:82px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    img,canvas,svg{max-width:100%}
+    button,a,summary{-webkit-tap-highlight-color:transparent}
+    button,.btn,summary{touch-action:manipulation}
+    .wrap{min-width:0}
+    .hero-content,.section-head,.card,.org-node,.org-admin,.member-count,.discord-status-box,.join{min-width:0}
+    .discord-status-box{width:100%}
+    .discord-server-info{min-width:0}
+    .discord-title,.discord-online{overflow-wrap:anywhere}
+    @media(max-width:720px){
+      .wrap{width:min(100% - 32px,560px)}
+      header .wrap{width:100%;padding-inline:16px}
+      nav{min-height:64px;gap:10px}
+      .brand{font-size:15px;letter-spacing:2px}
+      .menu{display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:20px}
+      .navlinks{top:64px;max-height:calc(100dvh - 64px);overflow-y:auto;padding:12px 16px 18px;gap:0;box-shadow:0 14px 24px #0008}
+      .navlinks a{display:flex;align-items:center;min-height:46px;padding:8px 4px;border-bottom:1px solid #29262d;font-size:15px}
+      .navlinks a:last-child{border-bottom:0}.language-control{padding-top:12px}.language-control select{width:100%;min-height:46px}
+      .hero{min-height:auto;min-height:calc(100svh - 64px);padding:48px 0 42px}
+      .hero-content{padding:28px 0}
+      .hero:after{right:-2%;font-size:clamp(190px,55vw,320px);opacity:.48}
+      .eyebrow{font-size:10px;letter-spacing:3px}
+      h1{font-size:clamp(38px,10vw,64px);overflow-wrap:anywhere}
+      .hero p{font-size:15px;line-height:1.7}
+      .actions{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
+      .btn{min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 16px}
+      .hero .actions .btn{width:fit-content;max-width:100%;min-height:42px;padding:10px 22px;justify-self:start}
+      .discord-status-box{padding:14px;margin-top:22px}
+      .discord-status-top{align-items:flex-start;flex-wrap:wrap}
+      .discord-server-info{flex:1 1 170px}
+      .discord-status-top>.btn{flex:0 0 auto;min-width:100px}
+      section{padding:48px 0;scroll-margin-top:64px}
+      .section-head{margin-bottom:22px}
+      .section-head h2{font-size:clamp(26px,7vw,36px);line-height:1.12}
+      .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+      .card{padding:20px}
+      .about{grid-template-columns:minmax(0,1fr);gap:18px}
+      .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+      .stat{padding:12px 6px}
+      .stat strong{font-size:21px}
+      .stat span{font-size:10px}
+      .org-admins{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .org-admin{padding:14px 8px}
+      .org-admin strong{font-size:13px}
+      .org-admin small{font-size:10px;letter-spacing:.5px;overflow-wrap:anywhere}
+      .org-node{min-width:0;width:min(100%,260px);padding:16px}
+      .org-branches{grid-template-columns:minmax(0,1fr);width:min(100%,320px);gap:10px}
+      .member-count{gap:14px;padding:20px;flex-direction:column;align-items:flex-start}
+      .member-copy h3{font-size:19px}
+      .member-number{font-size:clamp(42px,13vw,64px);overflow-wrap:anywhere}
+      .rules-list{grid-template-columns:minmax(0,1fr);gap:9px}
+      .rule{padding:13px;gap:12px;align-items:flex-start}
+      .rule p{font-size:13px}
+      .quote{padding:16px;font-size:13px;overflow-wrap:anywhere}
+      details.faq-item summary{padding:16px;font-size:14px;min-height:52px}
+      details.faq-item .faq-answer{padding:12px 16px 16px;font-size:13px}
+      .join{padding:26px 18px}
+      .join h2{font-size:clamp(24px,7vw,34px);line-height:1.15}
+      .foot{flex-direction:column;align-items:flex-start;font-size:12px}
+      #backToTop{right:14px;left:auto;bottom:calc(86px + env(safe-area-inset-bottom));width:34px;height:34px;font-size:16px}
+    }
+    @media(max-width:380px){
+      .wrap{width:calc(100% - 26px)}
+      .hero{padding-top:34px}
+      h1{font-size:36px;letter-spacing:0}
+      .org-admins{grid-template-columns:minmax(0,1fr)}
+      .org-admin:before{display:none}
+      .stats{gap:5px}
+      .stat strong{font-size:19px}
+      .member-number{font-size:40px}
+      .discord-status-top>.btn{width:100%}
+    }
+    @media(hover:none){
+      .card:hover,.btn:hover{transform:none}
+      .btn:active{filter:brightness(1.12)}
+      .navlinks a:active{color:var(--red2)}
+    }
+    @media(prefers-reduced-motion:reduce){
+      body:before,body:after,.hero{animation:none!important}
+      .card,.btn,#backToTop{transition:none!important}
+    }
+
+
+    /* ROKUJIN V9: crimson section/page transition overlay */
+    #rokujinTransition{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;pointer-events:none;visibility:hidden;opacity:0;overflow:hidden;background:radial-gradient(circle at center,rgba(105,12,27,.96) 0%,rgba(24,8,14,.985) 48%,#07070a 100%);clip-path:inset(0 0 100% 0);transition:clip-path .34s cubic-bezier(.7,0,.2,1),opacity .22s ease,visibility .34s}
+    #rokujinTransition:before{content:"";position:absolute;inset:-30%;opacity:0;background:repeating-radial-gradient(circle at center,transparent 0 42px,rgba(255,70,87,.16) 43px 44px,transparent 45px 82px);transform:scale(.55) rotate(-12deg)}
+    #rokujinTransition:after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(2px 2px at 18% 28%,#ff6574 98%,transparent),radial-gradient(2px 2px at 78% 22%,#ff4657 98%,transparent),radial-gradient(1.5px 1.5px at 68% 76%,#ff9aa3 98%,transparent),radial-gradient(2px 2px at 28% 82%,#ff4657 98%,transparent);background-size:230px 190px}
+    #rokujinTransition .transition-mark{position:relative;z-index:1;color:#ff4657;font-size:clamp(76px,18vw,132px);font-weight:900;line-height:1;text-shadow:0 0 18px #ff4657,0 0 55px #d52b3a;opacity:0;transform:scale(.55) rotate(-12deg)}
+    #rokujinTransition.is-active{visibility:visible;opacity:1;clip-path:inset(0)}
+    #rokujinTransition.is-active:before{opacity:1;animation:transitionRings .8s ease-out both}
+    #rokujinTransition.is-active:after{opacity:.8;animation:transitionEmbers .8s ease-out both}
+    #rokujinTransition.is-active .transition-mark{animation:transitionSeal .72s cubic-bezier(.16,1,.3,1) both}
+    @keyframes transitionRings{0%{transform:scale(.55) rotate(-12deg)}100%{transform:scale(1.08) rotate(8deg)}}
+    @keyframes transitionEmbers{0%{transform:translateY(24px);opacity:0}35%{opacity:.8}100%{transform:translateY(-12px);opacity:0}}
+    @keyframes transitionSeal{0%{opacity:0;transform:scale(.55) rotate(-12deg)}35%{opacity:1;transform:scale(1.08) rotate(3deg)}70%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(1.16) rotate(0)}}
+    @media(prefers-reduced-motion:reduce){#rokujinTransition,#rokujinTransition:before,#rokujinTransition:after,#rokujinTransition .transition-mark{animation:none!important;transition:none!important}}
+
+  .dynamic-header-logo{max-width:42px}.dynamic-loading-logo{filter:drop-shadow(0 0 10px #d52b3a66)}
+
+    /* Desktop performance mode: keep the dark-fantasy look without costly continuous effects. */
+    @media (min-width:721px) and (prefers-reduced-motion:no-preference){
+      body:before,body:after,.hero{animation:none!important}
+      body:before{transform:none;background-size:cover}
+      body:after{background-position:center;opacity:.16}
+      .hero{background-position:center;background-size:cover}
+      header,.discord-status-box{backdrop-filter:none;-webkit-backdrop-filter:none}
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Interactive Embers Canvas Background -->
+    <canvas id="bgCanvas" style="position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%"></canvas>
+
+<div id="rokujinLoader" role="status" aria-label="Loading ROKUJIN website">
+  <div class="loader-inner">
+    <div class="loader-emblem"><img id="loadingBrandLogo" class="dynamic-loading-logo" alt="ROKUJIN" style="display:none;width:76%;height:76%;object-fit:contain"><span class="loader-kanji" id="loadingBrandFallback">六</span></div>
+    <div class="loader-name">ROKU<span>JIN</span></div>
+    <div class="loader-caption">Six Souls · One Unity</div>
+    <div class="loader-track" aria-hidden="true"></div>
+  </div>
+</div>
+<div id="rokujinTransition" aria-hidden="true"><span class="transition-mark">六</span></div>
+<header><div class="wrap"><nav>
+  <a class="brand" href="#home"><img id="headerBrandLogo" class="dynamic-header-logo" alt="ROKUJIN" style="display:none;width:34px;height:34px;object-fit:contain;vertical-align:middle;margin-right:9px"><span id="headerBrandFallback">ROKU<span>JIN</span></span></a>
+  <button class="menu" id="menuBtn" aria-label="Buka menu" aria-controls="navLinks" aria-expanded="false" type="button">☰</button>
+  <div class="navlinks" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#structure">Structure</a>
+    <a href="#members">Members</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#rules">Rules</a>
+    <a href="#philosophy">Philosophy</a>
+    <a href="#faq">FAQ</a>
+    <a href="#join" data-i18n="navJoin">Join</a>
+    <label class="language-control"><span class="sr-only">Language</span><select id="languageSelect" aria-label="Select language"><option value="id">🇮🇩 Indonesia</option><option value="en">🇬🇧 English</option><option value="ja">🇯🇵 日本語</option></select></label>
+  </div>
+</nav></div></header>
+<main>
+  <section class="hero" id="home"><div class="wrap"><div class="hero-content">
+    <div class="eyebrow">Six souls. One unity.</div>
+    <h1>WELCOME TO<br><span style="color:var(--red2)">『ROKUJIN』</span></h1>
+    <p>A group built on respect, clarity, and mutual understanding. A place to communicate properly, stay composed, and grow together.</p>
+    <div class="actions"><a class="btn primary discord-invite-link" href="https://discord.gg/K56ee5HeP" target="_blank" rel="noopener noreferrer">JOIN THE ROKUJIN ↗</a><a class="btn secondary" href="#about">Discover our values</a></div>
+
+    <!-- Live Discord Server Widget -->
+    <div class="discord-status-box">
+      <div class="discord-status-top">
+        <div class="discord-server-info">
+          <span class="discord-dot" id="discordDot"></span>
+          <div>
+            <div class="discord-title" id="discordServerName">ROKUJIN Discord</div>
+            <div class="discord-online" id="discordOnlineCount">Memuat status live...</div>
+          </div>
+        </div>
+        <a href="https://discord.gg/K56ee5HeP" id="discordInviteBtn" target="_blank" rel="noopener noreferrer" class="btn secondary discord-invite-link" style="padding:8px 14px;font-size:12px">Connect</a>
+      </div>
+      <div class="discord-avatars" id="discordAvatars" style="display:none"></div>
+    </div>
+  </div></div></section>
+  <section id="structure" class="reveal"><div class="wrap"><div class="section-head"><div class="eyebrow">The order of Six Souls</div><h2>SIX FAMILY</h2><p>A clear structure, one community. Each role carries responsibility for keeping ROKUJIN respectful, composed, and united.</p></div>
+    <div class="org-tree">
+      <div class="org-node owner"><span class="org-rank">Owner</span><strong>Nandaayoo</strong><small>Founder of ROKUJIN</small></div>
+      <div class="org-connector"></div>
+      <div class="org-admins" id="orgAdminList">
+        <div class="org-admin"><div class="org-symbol">Ⅰ</div><strong>Nandaayoo</strong><small>Jester</small></div>
+        <div class="org-admin"><div class="org-symbol">Ⅱ</div><strong>Kadyo</strong><small>Niskala</small></div>
+        <div class="org-admin"><div class="org-symbol">Ⅲ</div><strong>ValheimW</strong><small>Vraiz</small></div>
+        <div class="org-admin"><div class="org-symbol">Ⅳ</div><strong>CupiZyn</strong><small>Not set yet</small></div>
+        <div class="org-admin"><div class="org-symbol">Ⅴ</div><strong>Sionv</strong><small>Not yet set</small></div>
+        <div class="org-admin"><div class="org-symbol">Ⅵ</div><strong>To Be Announced</strong><small>Not yet set</small></div>
+      </div>
+      <div class="org-connector"></div>
+      <div class="org-branches" id="allyList" aria-live="polite">
+        <div class="org-node"><span class="org-rank">Allies</span><strong>VORTEX</strong><small>Partner Guild</small></div>
+        <div class="org-node"><span class="org-rank">Allies</span><strong>ZEUS</strong><small>Partner Guild</small></div>
+      </div>
+    </div>    
+    <p class="org-caption">Enam posisi Admin mewakili Enam Jiwa.</p>
+  </div></section>
+  <section id="about" class="reveal"><div class="wrap about">
+    <div><div class="eyebrow">Who we are</div><div class="section-head"><h2>A group built on understanding.</h2><p>ROKUJIN is a group built on respect, clarity, and mutual understanding. This is a place to communicate properly, stay composed, and grow together.</p></div>
+    </div>
+    <div><div class="card"><div class="symbol">六</div><h3>Six Souls</h3><p>Six core values shape the identity of ROKUJIN. They guide how we communicate, make decisions, and stand together as a community.</p>
+      <div class="stats"><div class="stat"><strong>06</strong><span>Core Values</span></div><div class="stat"><strong>01</strong><span>Community</span></div><div class="stat"><strong>∞</strong><span>Growth</span></div></div>
+    </div></div>
+  </div></section>
+  <section id="members" class="reveal"><div class="wrap"><div class="section-head"><div class="eyebrow">Our growing community</div><h2>ROKUJIN Members</h2><p>Every member is part of the Six Souls community.</p></div>
+    <div class="member-count"><div class="member-copy"><h3>Community Members</h3><p>Jumlah anggota resmi ROKUJIN. Angka ini diperbarui secara berkala oleh pengelola komunitas.</p></div><div class="member-number"><span id="memberCount" data-target="31">31</span><span style="font-size:18px;letter-spacing:1px;color:var(--muted)"> MEMBERS</span></div></div>
+  </div></section>
+  <section id="announcements" class="reveal"><div class="wrap"><div class="section-head"><div class="eyebrow">Latest updates</div><h2>Announcements</h2><p>Important news and updates from the community.</p></div><div class="grid" id="announcementList"><article class="card"><h3>Welcome to ROKUJIN</h3><p>Community portal is now live. Stay tuned for upcoming events and updates.</p></article></div></div></section>
+  <section id="rules" class="reveal"><div class="wrap"><div class="section-head"><div class="eyebrow">Community guidelines</div><h2>ROKUJIN Rules</h2><p>Keep the community respectful, composed, and welcoming for everyone.</p></div>
+    <div class="rules-list">
+      <div class="rule"><span>01</span><p>Respect all members at all times.</p></div>
+      <div class="rule"><span>02</span><p>No drama, provocation, or unnecessary conflict.</p></div>
+      <div class="rule"><span>03</span><p>No spam, flooding, or meaningless messages.</p></div>
+      <div class="rule"><span>04</span><p>Keep conversations polite and relevant.</p></div>
+      <div class="rule"><span>05</span><p>Do not bring personal issues into the group.</p></div>
+      <div class="rule"><span>06</span><p>Follow admin decisions without argument.</p></div>
+      <div class="rule"><span>07</span><p>Protect the reputation of ROKUJIN.</p></div>
+    </div>
+  </div></section>
+  <section id="philosophy" class="reveal"><div class="wrap"><div class="section-head"><div class="eyebrow">The meaning behind the name</div><h2>Six Souls. Six Values.</h2><p>ROKUJIN means Six Souls, represented by six core values.</p></div>
+    <div class="grid values-grid">
+      <article class="card"><div class="symbol">◈</div><h3>Respect</h3><p>Treat every member with dignity.</p></article>
+      <article class="card"><div class="symbol">◇</div><h3>Honesty</h3><p>Be truthful and clear in words and actions.</p></article>
+      <article class="card"><div class="symbol">⌁</div><h3>Calmness</h3><p>Stay composed, especially when things get difficult.</p></article>
+      <article class="card"><div class="symbol">♜</div><h3>Responsibility</h3><p>Own your actions and fulfill your commitments.</p></article>
+      <article class="card"><div class="symbol">✦</div><h3>Loyalty</h3><p>Stand by the community and the trust within it.</p></article>
+      <article class="card"><div class="symbol">◉</div><h3>Self-Control</h3><p>Think before you speak and act with intention.</p></article>
+    </div>
+    <div class="quote motto">“尊敬されたいと思うなら、まず他人を尊敬しましょう。
+自分を傷つけたくないと思うなら、他人を傷つけないようにしましょう。”</div>
+  </div></section>
+  <section id="faq" class="reveal"><div class="wrap"><div class="section-head"><div class="eyebrow">Common questions</div><h2>FAQ</h2><p>Quick answers about joining and being part of ROKUJIN.</p></div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Apa itu komunitas ROKUJIN?</summary>
+        <div class="faq-answer">ROKUJIN (Six Souls) adalah komunitas yang dibangun atas dasar rasa hormat, kejujuran, ketenangan, dan saling pengertian untuk bertumbuh bersama dalam lingkungan yang positif dan bebas drama.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Bagaimana cara bergabung menjadi anggota resmi?</summary>
+        <div class="faq-answer">Klik tombol <strong>JOIN THE ROKUJIN</strong> untuk masuk ke server Discord resmi kami, baca panduan di saluran selamat datang, dan perkenalkan diri Anda kepada anggota serta para Admin.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Apakah ada syarat khusus untuk bergabung?</summary>
+        <div class="faq-answer">Syarat utama kami adalah kesediaan untuk mematuhi ketujuh aturan komunitas, menjaga sikap dewasa, serta menjunjung tinggi nilai Six Souls dalam setiap interaksi.</div>
+      </details>
+    </div>
+  </div></section>
+  <section id="join" class="reveal"><div class="wrap"><div class="join"><div class="eyebrow">Your journey starts here</div><h2>Become part of 『ROKUJIN』.</h2><p>Join our Discord community, meet the members, and grow together while upholding the Six Souls.</p><a class="btn primary discord-invite-link" href="https://discord.gg/K56ee5HeP" target="_blank" rel="noopener noreferrer">JOIN THE ROKUJIN <span aria-hidden="true">↗</span></a></div></div></section>
+</main>
+<button id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+<footer><div class="wrap foot"><span>© <span id="year"></span> ROKUJIN Community</span><span>Respect · Honesty · Calmness · Responsibility · Loyalty · Self-Control</span></div></footer>
+<script>
+  const loader=document.getElementById('rokujinLoader');
+  // Reveal the page as soon as its HTML is ready; Supabase and optional images can finish later.
+  const hideLoader=()=>window.setTimeout(()=>loader && loader.classList.add('is-hidden'),280);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',hideLoader,{once:true});
+  else hideLoader();
+  // Safety fallback in case the browser delays DOMContentLoaded unexpectedly.
+  window.setTimeout(()=>loader && loader.classList.add('is-hidden'),3000);
+  // Pause decorative motion when the tab is not visible to avoid wasting CPU.
+  document.addEventListener('visibilitychange',()=>{
+    if(!loader)return;
+    loader.classList.toggle('is-paused',document.hidden);
+  },{passive:true});
+
+  const menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{
+    const isOpen=navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',String(isOpen));
+    menuBtn.setAttribute('aria-label',isOpen?'Tutup menu':'Buka menu');
+    menuBtn.textContent=isOpen?'×':'☰';
+  });
+  function closeMobileMenu(){
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.setAttribute('aria-label','Buka menu');
+    menuBtn.textContent='☰';
+  }
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMobileMenu));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMobileMenu()});
+  document.addEventListener('click',event=>{
+    if(window.innerWidth<=720 && navLinks.classList.contains('open') && !navLinks.contains(event.target) && !menuBtn.contains(event.target)) closeMobileMenu();
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Live Discord Status Widget Fetcher (Server ID: 1486511919971045517)
+  const DISCORD_API_URL = 'https://discord.com/api/guilds/1486511919971045517/widget.json';
+  function loadDiscordStatus() {
+    fetch(DISCORD_API_URL, { cache: 'no-store' })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        const nameEl = document.getElementById('discordServerName');
+        const onlineEl = document.getElementById('discordOnlineCount');
+        const avatarsEl = document.getElementById('discordAvatars');
+        const inviteBtn = document.getElementById('discordInviteBtn');
+
+        if (!data) {
+          onlineEl.textContent = 'Server Aktif · Klik Connect untuk bergabung';
+          return;
+        }
+        if (data.name) nameEl.textContent = data.name;
+        // Sinkronkan semua tombol invite di seluruh halaman dengan instant_invite dari Discord API
+        const finalInvite = data.instant_invite || 'https://discord.gg/K56ee5HeP';
+        document.querySelectorAll('.discord-invite-link').forEach(link => {
+          link.href = finalInvite;
+        });
+
+        const count = Number(data.presence_count) || 0;
+        onlineEl.innerHTML = `<strong style="color:#fff">${count.toLocaleString('en-US')}</strong> Anggota Sedang Online`;
+
+        if (Array.isArray(data.members) && data.members.length > 0) {
+          avatarsEl.style.display = 'flex';
+          avatarsEl.innerHTML = '';
+          const shown = data.members.slice(0, 7);
+          shown.forEach(m => {
+            if (m.avatar_url) {
+              const img = document.createElement('img');
+              img.src = m.avatar_url;
+              img.alt = m.username || 'Member';
+              img.title = `${m.username} (${m.status || 'online'})`;
+              img.className = 'discord-avatar';
+              avatarsEl.appendChild(img);
+            }
+          });
+          if (count > shown.length) {
+            const more = document.createElement('span');
+            more.className = 'discord-more';
+            more.textContent = `+${count - shown.length} lainnya`;
+            avatarsEl.appendChild(more);
+          }
+        }
+      })
+      .catch(() => {
+        document.getElementById('discordOnlineCount').textContent = 'Server Aktif · Klik Connect untuk bergabung';
+      });
+  }
+  loadDiscordStatus();
+  setInterval(loadDiscordStatus, 60000); // Auto-refresh setiap 60 detik
+
+  // Count-up animation helper
+  let targetMemberCount = 31;
+  let hasCounted = false;
+  const memberEl = document.getElementById('memberCount');
+
+  function animateCount(target) {
+    const duration = 1200;
+    const startTime = performance.now();
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const currentVal = Math.round(easeOut * target);
+      memberEl.textContent = currentVal.toLocaleString('en-US');
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // Direction-aware scroll reveal & member counter observer
+  const reduceScrollMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let previousScrollY = window.scrollY;
+  let scrollDirection = 'down';
+  let scrollDirectionTicking = false;
+  window.addEventListener('scroll', () => {
+    if (scrollDirectionTicking) return;
+    scrollDirectionTicking = true;
+    requestAnimationFrame(() => {
+      const currentY = window.scrollY;
+      if (Math.abs(currentY - previousScrollY) > 2) {
+        scrollDirection = currentY < previousScrollY ? 'up' : 'down';
+        document.documentElement.dataset.scrollDirection = scrollDirection;
+        previousScrollY = currentY;
+      }
+      scrollDirectionTicking = false;
+    });
+  }, { passive: true });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (!reduceScrollMotion) entry.target.classList.add('visible');
+        if (entry.target.id === 'members' && !hasCounted) {
+          hasCounted = true;
+          animateCount(targetMemberCount);
+        }
+        // The Join section only reveals once. Stop observing it afterward
+        // so scrolling near the bottom does not repeatedly toggle its animation.
+        if (entry.target.id === 'join') revealObserver.unobserve(entry.target);
+      } else if (!reduceScrollMotion) {
+        // Reset after leaving the viewport so it can animate again in either direction.
+        entry.target.classList.remove('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
+
+  document.querySelectorAll('.reveal').forEach(sec => {
+    if (reduceScrollMotion) sec.classList.add('visible');
+    revealObserver.observe(sec);
+  });
+
+  // Back to Top appears only when the visitor is close to the page bottom.
+  const backToTopBtn = document.getElementById('backToTop');
+  function updateBackToTopVisibility() {
+    const distanceFromBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+    const isNearBottom = distanceFromBottom <= 140;
+    if (window.scrollY > 450 && isNearBottom) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  }
+  window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+  window.addEventListener('resize', updateBackToTopVisibility);
+  updateBackToTopVisibility();
+  backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Load live public data from Supabase. Configuration lives in supabase-config.js.
+  (async function loadRokujinLiveData(){
+    try {
+      if (!window.supabase || !window.ROKUJIN_SUPABASE_URL || !window.ROKUJIN_SUPABASE_KEY) return;
+      const db = window.supabase.createClient(window.ROKUJIN_SUPABASE_URL, window.ROKUJIN_SUPABASE_KEY);
+      const [settingsResult, adminsResult, newsResult, alliesResult] = await Promise.all([
+        db.from('site_settings').select('member_count').limit(1).maybeSingle(),
+        db.from('admins').select('name, role, position, avatar_url').order('position'),
+        db.from('announcements').select('title, content, created_at').order('created_at', {ascending:false}).limit(12),
+        db.from('allies').select('id, name, description, link_url, logo_url, sort_order').eq('is_visible', true).order('sort_order').order('name')
+      ]);
+      const {data: settings} = settingsResult;
+      const {data: admins} = adminsResult;
+      const {data: news} = newsResult;
+      if (settings && Number.isInteger(Number(settings.member_count)) && Number(settings.member_count) >= 0) {
+        targetMemberCount = Number(settings.member_count);
+        memberEl.textContent = targetMemberCount.toLocaleString('en-US');
+        if (hasCounted) animateCount(targetMemberCount);
+      }
+      if (Array.isArray(admins) && admins.length) {
+        const org = document.getElementById('orgAdminList');
+        if (org) {
+          org.innerHTML = '';
+          const numerals = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'];
+          for (let i=0; i<6; i++) {
+            const item = admins.find(a => Number(a.position) === i+1);
+            const card = document.createElement('div'); card.className='org-admin';
+            const avatar = document.createElement('img'); avatar.className='org-avatar'; avatar.alt='Avatar '+(item?.name || 'Admin '+(i+1)); avatar.loading='lazy'; avatar.decoding='async'; avatar.hidden=!item?.avatar_url; if(item?.avatar_url) { avatar.src=item.avatar_url; avatar.onerror=()=>{avatar.hidden=true;}; }
+            const symbol = document.createElement('div'); symbol.className='org-symbol'; symbol.textContent=numerals[i];
+            const name = document.createElement('strong'); name.textContent=item?.name || 'To Be Announced';
+            const heading = document.createElement('div'); heading.className='org-admin-heading'; heading.append(name,avatar);
+            const role = document.createElement('small'); role.textContent=item?.role || `ADMIN${String(i+1).padStart(2,'0')}`;
+            card.append(symbol,heading,role); org.appendChild(card);
+          }
+        }
+      }
+      if (!alliesResult.error && Array.isArray(alliesResult.data)) {
+        const allyBox = document.getElementById('allyList');
+        if (allyBox) {
+          allyBox.replaceChildren();
+          if (alliesResult.data.length) {
+            const canHoverAllies = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const closeAllies = () => {
+              allyBox.querySelectorAll('.ally-card.is-expanded').forEach(openCard => {
+                openCard.classList.remove('is-expanded');
+                openCard.setAttribute('aria-expanded', 'false');
+              });
+            };
+            // Desktop: keep only the card currently under the pointer expanded.
+            if (canHoverAllies) {
+              allyBox.addEventListener('pointerleave', closeAllies);
+            }
+            alliesResult.data.forEach(item => {
+              const card = document.createElement('div');
+              card.className = 'org-node ally-card';
+              card.tabIndex = 0;
+              card.setAttribute('role', 'button');
+              card.setAttribute('aria-expanded', 'false');
+              const rank = document.createElement('span');
+              rank.className = 'org-rank';
+              rank.textContent = (window.rokujinLanguage === 'id' ? 'Sekutu' : window.rokujinLanguage === 'ja' ? '同盟' : 'Allies');
+              const summary = document.createElement('div');
+              summary.className = 'ally-summary';
+              const name = document.createElement('strong');
+              name.textContent = item.name || 'Unnamed Ally';
+              summary.appendChild(name);
+              const details = document.createElement('div');
+              details.className = 'ally-details';
+              const detailsInner = document.createElement('div');
+              detailsInner.className = 'ally-details-inner';
+              if (item.logo_url && /^https?:\/\//i.test(item.logo_url)) {
+                const logo = document.createElement('img');
+                logo.className = 'ally-logo';
+                logo.src = item.logo_url;
+                logo.alt = 'Logo ' + (item.name || 'Ally');
+                logo.loading = 'lazy';
+                logo.referrerPolicy = 'no-referrer';
+                detailsInner.appendChild(logo);
+              }
+              const description = document.createElement('small');
+              description.className = 'ally-description';
+              description.textContent = item.description || 'Partner Guild';
+              detailsInner.appendChild(description);
+              if (item.link_url && /^https?:\/\//i.test(item.link_url)) {
+                const visit = document.createElement('a');
+                visit.className = 'ally-visit';
+                visit.href = item.link_url;
+                visit.target = '_blank';
+                visit.rel = 'noopener noreferrer';
+                visit.textContent = (window.rokujinLanguage === 'id' ? 'KUNJUNGI ↗' : window.rokujinLanguage === 'ja' ? 'サイトを見る ↗' : 'VISIT ↗');
+                visit.addEventListener('click', event => event.stopPropagation());
+                detailsInner.appendChild(visit);
+              }
+              details.appendChild(detailsInner);
+              card.append(rank, summary, details);
+              const openAlly = () => {
+                closeAllies();
+                card.classList.add('is-expanded');
+                card.setAttribute('aria-expanded', 'true');
+              };
+              const toggleAlly = () => {
+                const wasExpanded = card.classList.contains('is-expanded');
+                closeAllies();
+                if (!wasExpanded) openAlly();
+              };
+              if (canHoverAllies) {
+                card.addEventListener('pointerenter', openAlly);
+              }
+              // Touch users tap to open/close; keyboard users can use Enter or Space.
+              card.addEventListener('click', () => {
+                if (!canHoverAllies) toggleAlly();
+              });
+              card.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  toggleAlly();
+                }
+              });
+              allyBox.appendChild(card);
+            });
+          } else {
+            const empty = document.createElement('div');
+            empty.className = 'org-node';
+            empty.textContent = 'No allies listed yet.';
+            allyBox.appendChild(empty);
+          }
+        }
+      } else if (alliesResult.error) {
+        console.warn('ROKUJIN Ally data unavailable. Check the allies table and its public SELECT policy:', alliesResult.error.message);
+      }
+      if (Array.isArray(news)) {
+        const box = document.getElementById('announcementList');
+        if (box) {
+          box.innerHTML = '';
+          if (news.length) news.forEach(item => {
+            const card=document.createElement('article'); card.className='card';
+            const h=document.createElement('h3'); h.textContent=item.title || 'Update';
+            const body=document.createElement('p'); body.textContent=item.content || '';
+            card.append(h,body); box.appendChild(card);
+          });
+          else box.innerHTML='<article class="card"><h3>No announcements yet</h3><p>New updates will appear here.</p></article>';
+        }
+      }
+    } catch (err) { console.warn('ROKUJIN live data unavailable:', err); }
+  })();
+</script>
+
+<script>
+  // ROKUJIN low-memory background: static particles, no continuous animation loop.
+  (() => {
+    const canvas = document.getElementById('bgCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    const smallScreen = window.matchMedia('(max-width: 720px)').matches;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resizeAndDraw() {
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
+
+      // Keep the backing canvas at CSS-pixel resolution to limit memory use.
+      const dpr = Math.min(window.devicePixelRatio || 1, 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const count = (saveData || reducedMotion) ? 0 : (smallScreen ? 3 : 10);
+      if (particles.length !== count) {
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: Math.random() * 1.15 + 0.55,
+          alpha: Math.random() * 0.4 + 0.16
+        }));
+      } else {
+        particles.forEach(p => {
+          p.x = Math.min(p.x, width);
+          p.y = Math.min(p.y, height);
+        });
+      }
+
+      for (const p of particles) {
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 70, 87, ${p.alpha})`;
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    let resizeFrame = 0;
+    window.addEventListener('resize', () => {
+      if (resizeFrame) cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeAndDraw();
+      });
+    }, { passive: true });
+
+    resizeAndDraw();
+  })();
+</script>
+
+
+<script>
+/* ROKUJIN language switch: Indonesian, English, Japanese */
+(() => {
+  const translations = {
+    id: {
+      pageTitle:'ROKUJIN | Komunitas', menuOpen:'Buka menu', menuClose:'Tutup menu', backTop:'Kembali ke atas',
+      navAbout:'Tentang', navStructure:'Struktur', navMembers:'Anggota', navAnnouncements:'Pengumuman', navRules:'Aturan', navPhilosophy:'Filosofi', navFaq:'FAQ', navJoin:'Bergabung',
+      heroEyebrow:'Enam jiwa. Satu kesatuan.', heroTitle:'SELAMAT DATANG DI<br><span style="color:var(--red2)">『ROKUJIN』</span>', heroDesc:'Sebuah kelompok yang dibangun atas dasar rasa hormat, kejelasan, dan saling pengertian. Tempat untuk berkomunikasi dengan baik, tetap tenang, dan berkembang bersama.', heroJoin:'GABUNG ROKUJIN ↗', heroDiscover:'Kenali nilai kami', discordLoading:'Memuat status langsung...', discordConnect:'Hubungkan', discordFallback:'Server aktif · Klik Hubungkan untuk bergabung', discordOnline:'Anggota sedang online',
+      structureEyebrow:'Tatanan Enam Jiwa', structureTitle:'KELUARGA ENAM', structureDesc:'Struktur yang jelas, satu komunitas. Setiap peran memiliki tanggung jawab untuk menjaga ROKUJIN tetap saling menghormati, tenang, dan bersatu.', owner:'Pemilik', founder:'Pendiri ROKUJIN', allies:'Sekutu', partner:'Guild Mitra', adminCaption:'Enam posisi Admin mewakili Enam Jiwa.',
+      aboutEyebrow:'Siapa kami', aboutTitle:'Kelompok yang dibangun atas dasar pemahaman.', aboutDesc:'ROKUJIN adalah kelompok yang dibangun atas dasar rasa hormat, kejelasan, dan saling pengertian. Tempat untuk berkomunikasi dengan baik, tetap tenang, dan berkembang bersama.', sixSouls:'Enam Jiwa', sixDesc:'Enam nilai inti membentuk identitas ROKUJIN. Nilai-nilai ini menjadi panduan dalam berkomunikasi, mengambil keputusan, dan berdiri bersama sebagai komunitas.', coreValues:'Nilai Inti', community:'Komunitas', growth:'Pertumbuhan',
+      membersEyebrow:'Komunitas yang terus berkembang', membersTitle:'Anggota ROKUJIN', membersDesc:'Setiap anggota adalah bagian dari komunitas Enam Jiwa.', membersHeading:'Anggota Komunitas', membersDesc2:'Jumlah anggota resmi ROKUJIN. Angka ini diperbarui secara berkala oleh pengelola komunitas.', memberSuffix:' ANGGOTA',
+      newsEyebrow:'Pembaruan terbaru', newsTitle:'Pengumuman', newsDesc:'Berita dan informasi penting dari komunitas.', welcomeNews:'Selamat datang di ROKUJIN', welcomeNewsBody:'Portal komunitas kini telah tersedia. Nantikan acara dan pembaruan berikutnya.',
+      rulesEyebrow:'Panduan komunitas', rulesTitle:'Aturan ROKUJIN', rulesDesc:'Jaga komunitas tetap saling menghormati, tenang, dan ramah bagi semua orang.', rule1:'Hormati semua anggota setiap saat.', rule2:'Hindari drama, provokasi, atau konflik yang tidak perlu.', rule3:'Dilarang spam, membanjiri chat, atau mengirim pesan tanpa makna.', rule4:'Jaga percakapan tetap sopan dan relevan.', rule5:'Jangan membawa masalah pribadi ke dalam grup.', rule6:'Patuhi keputusan Admin dengan baik.', rule7:'Jaga reputasi ROKUJIN.',
+      philosophyEyebrow:'Makna di balik nama', philosophyTitle:'Enam Jiwa. Enam Nilai.', philosophyDesc:'ROKUJIN berarti Enam Jiwa, yang diwakili oleh enam nilai inti.', respectDesc:'Perlakukan setiap anggota dengan bermartabat.', honestyDesc:'Bersikap jujur dan jelas dalam perkataan maupun tindakan.', calmDesc:'Tetap tenang, terutama saat keadaan menjadi sulit.', responsibilityDesc:'Bertanggung jawab atas tindakan dan komitmen.', loyaltyDesc:'Setia pada komunitas dan kepercayaan di dalamnya.', controlDesc:'Pikirkan sebelum berbicara dan bertindak dengan tujuan.',
+      faqEyebrow:'Pertanyaan umum', faqTitle:'FAQ', faqDesc:'Jawaban singkat tentang cara bergabung dan menjadi bagian dari ROKUJIN.', faqQ1:'Apa itu komunitas ROKUJIN?', faqA1:'ROKUJIN (Enam Jiwa) adalah komunitas yang dibangun atas dasar rasa hormat, kejujuran, ketenangan, dan saling pengertian untuk bertumbuh bersama dalam lingkungan yang positif dan bebas drama.', faqQ2:'Bagaimana cara bergabung menjadi anggota resmi?', faqA2:'Klik tombol GABUNG ROKUJIN untuk masuk ke server Discord resmi kami, baca panduan di saluran selamat datang, dan perkenalkan diri kepada anggota serta para Admin.', faqQ3:'Apakah ada syarat khusus untuk bergabung?', faqA3:'Syarat utama kami adalah kesediaan untuk mematuhi ketujuh aturan komunitas, menjaga sikap dewasa, serta menjunjung tinggi nilai Enam Jiwa dalam setiap interaksi.',
+      joinEyebrow:'Perjalananmu dimulai di sini', joinTitle:'Jadilah bagian dari 『ROKUJIN』.', joinDesc:'Bergabunglah dengan komunitas Discord kami, kenali para anggota, dan berkembang bersama dengan menjunjung tinggi Enam Jiwa.', footerValues:'Hormat · Kejujuran · Ketenangan · Tanggung Jawab · Loyalitas · Pengendalian Diri',
+      onlineFallback:'Server aktif · Klik Hubungkan untuk bergabung', announcementsEmpty:'Belum ada pengumuman', announcementsEmptyBody:'Pembaruan baru akan ditampilkan di sini.',
+      values:['Hormat','Kejujuran','Ketenangan','Tanggung Jawab','Loyalitas','Pengendalian Diri']
+    },
+    en: {
+      pageTitle:'ROKUJIN | Community', menuOpen:'Open menu', menuClose:'Close menu', backTop:'Back to top', navAbout:'About', navStructure:'Structure', navMembers:'Members', navAnnouncements:'Announcements', navRules:'Rules', navPhilosophy:'Philosophy', navFaq:'FAQ', navJoin:'Join',
+      heroEyebrow:'Six souls. One unity.', heroTitle:'WELCOME TO<br><span style="color:var(--red2)">『ROKUJIN』</span>', heroDesc:'A group built on respect, clarity, and mutual understanding. A place to communicate properly, stay composed, and grow together.', heroJoin:'JOIN THE ROKUJIN ↗', heroDiscover:'Discover our values', discordLoading:'Loading live status...', discordConnect:'Connect', discordFallback:'Server active · Click Connect to join', discordOnline:'Members Online',
+      structureEyebrow:'The order of Six Souls', structureTitle:'SIX FAMILY', structureDesc:'A clear structure, one community. Each role carries responsibility for keeping ROKUJIN respectful, composed, and united.', owner:'Owner', founder:'Founder of ROKUJIN', allies:'Allies', partner:'Partner Guild', adminCaption:'Six Admin positions represent the Six Souls.',
+      aboutEyebrow:'Who we are', aboutTitle:'A group built on understanding.', aboutDesc:'ROKUJIN is a group built on respect, clarity, and mutual understanding. This is a place to communicate properly, stay composed, and grow together.', sixSouls:'Six Souls', sixDesc:'Six core values shape the identity of ROKUJIN. They guide how we communicate, make decisions, and stand together as a community.', coreValues:'Core Values', community:'Community', growth:'Growth',
+      membersEyebrow:'Our growing community', membersTitle:'ROKUJIN Members', membersDesc:'Every member is part of the Six Souls community.', membersHeading:'Community Members', membersDesc2:'The official ROKUJIN member count. This number is updated periodically by the community team.', memberSuffix:' MEMBERS',
+      newsEyebrow:'Latest updates', newsTitle:'Announcements', newsDesc:'Important news and updates from the community.', welcomeNews:'Welcome to ROKUJIN', welcomeNewsBody:'Community portal is now live. Stay tuned for upcoming events and updates.',
+      rulesEyebrow:'Community guidelines', rulesTitle:'ROKUJIN Rules', rulesDesc:'Keep the community respectful, composed, and welcoming for everyone.', rule1:'Respect all members at all times.', rule2:'No drama, provocation, or unnecessary conflict.', rule3:'No spam, flooding, or meaningless messages.', rule4:'Keep conversations polite and relevant.', rule5:'Do not bring personal issues into the group.', rule6:'Follow Admin decisions respectfully.', rule7:'Protect the reputation of ROKUJIN.',
+      philosophyEyebrow:'The meaning behind the name', philosophyTitle:'Six Souls. Six Values.', philosophyDesc:'ROKUJIN means Six Souls, represented by six core values.', respectDesc:'Treat every member with dignity.', honestyDesc:'Be truthful and clear in words and actions.', calmDesc:'Stay composed, especially when things get difficult.', responsibilityDesc:'Own your actions and fulfill your commitments.', loyaltyDesc:'Stand by the community and the trust within it.', controlDesc:'Think before you speak and act with intention.',
+      faqEyebrow:'Common questions', faqTitle:'FAQ', faqDesc:'Quick answers about joining and being part of ROKUJIN.', faqQ1:'What is the ROKUJIN community?', faqA1:'ROKUJIN (Six Souls) is a community built on respect, honesty, calmness, and mutual understanding, growing together in a positive environment free from drama.', faqQ2:'How can I become an official member?', faqA2:'Click JOIN THE ROKUJIN to enter our official Discord server, read the guide in the welcome channel, and introduce yourself to the members and Admins.', faqQ3:'Are there any special requirements to join?', faqA3:'Our main requirement is a willingness to follow the seven community rules, act maturely, and uphold the Six Souls values in every interaction.',
+      joinEyebrow:'Your journey starts here', joinTitle:'Become part of 『ROKUJIN』.', joinDesc:'Join our Discord community, meet the members, and grow together while upholding the Six Souls.', footerValues:'Respect · Honesty · Calmness · Responsibility · Loyalty · Self-Control', onlineFallback:'Server active · Click Connect to join', announcementsEmpty:'No announcements yet', announcementsEmptyBody:'New updates will appear here.', values:['Respect','Honesty','Calmness','Responsibility','Loyalty','Self-Control']
+    },
+    ja: {
+      pageTitle:'ROKUJIN | コミュニティ', menuOpen:'メニューを開く', menuClose:'メニューを閉じる', backTop:'トップへ戻る', navAbout:'概要', navStructure:'組織構成', navMembers:'メンバー', navAnnouncements:'お知らせ', navRules:'ルール', navPhilosophy:'理念', navFaq:'よくある質問', navJoin:'参加する',
+      heroEyebrow:'六つの魂。一つの絆。', heroTitle:'ようこそ<br><span style="color:var(--red2)">『ROKUJIN』</span>へ', heroDesc:'尊敬、明確さ、そして相互理解を大切にするグループです。互いを尊重し、冷静に対話し、ともに成長する場所です。', heroJoin:'ROKUJINに参加 ↗', heroDiscover:'私たちの価値観', discordLoading:'ステータスを読み込み中...', discordConnect:'接続', discordFallback:'サーバー稼働中 · 参加するには「接続」をクリック', discordOnline:'オンラインメンバー',
+      structureEyebrow:'六つの魂の秩序', structureTitle:'六つの家族', structureDesc:'明確な組織、一つのコミュニティ。それぞれの役割が、敬意と冷静さ、そして団結を守ります。', owner:'オーナー', founder:'ROKUJIN創設者', allies:'同盟', partner:'パートナーギルド', adminCaption:'6つのAdminポジションは六つの魂を表しています。',
+      aboutEyebrow:'私たちについて', aboutTitle:'相互理解を大切にするグループ。', aboutDesc:'ROKUJINは、敬意、明確さ、相互理解を基盤とするグループです。適切に対話し、冷静さを保ち、ともに成長する場所です。', sixSouls:'六つの魂', sixDesc:'6つの基本理念がROKUJINのアイデンティティを形作ります。対話、意思決定、そして団結の指針です。', coreValues:'基本理念', community:'コミュニティ', growth:'成長',
+      membersEyebrow:'成長を続けるコミュニティ', membersTitle:'ROKUJINメンバー', membersDesc:'すべてのメンバーが六つの魂の一員です。', membersHeading:'コミュニティメンバー', membersDesc2:'ROKUJINの公式メンバー数です。コミュニティ運営チームが定期的に更新します。', memberSuffix:' 人',
+      newsEyebrow:'最新情報', newsTitle:'お知らせ', newsDesc:'コミュニティからの重要なお知らせと最新情報。', welcomeNews:'ROKUJINへようこそ', welcomeNewsBody:'コミュニティポータルが公開されました。今後のイベントや更新情報をお待ちください。',
+      rulesEyebrow:'コミュニティガイドライン', rulesTitle:'ROKUJINのルール', rulesDesc:'誰もが安心して参加できる、敬意と冷静さのあるコミュニティを守りましょう。', rule1:'常にすべてのメンバーを尊重すること。', rule2:'騒動、挑発、不必要な争いは禁止。', rule3:'スパム、連投、意味のないメッセージは禁止。', rule4:'礼儀正しく、話題に沿った会話を心がけること。', rule5:'個人的な問題をグループに持ち込まないこと。', rule6:'Adminの決定を尊重すること。', rule7:'ROKUJINの評判を守ること。',
+      philosophyEyebrow:'名前に込められた意味', philosophyTitle:'六つの魂。六つの価値。', philosophyDesc:'ROKUJINは「六つの魂」を意味し、6つの基本理念を表しています。', respectDesc:'すべてのメンバーを尊厳をもって扱う。', honestyDesc:'言葉と行動に誠実さと明確さを持つ。', calmDesc:'困難な時こそ冷静さを保つ。', responsibilityDesc:'自分の行動に責任を持ち、約束を果たす。', loyaltyDesc:'コミュニティと互いの信頼を大切にする。', controlDesc:'話す前に考え、意志を持って行動する。',
+      faqEyebrow:'よくある質問', faqTitle:'FAQ', faqDesc:'ROKUJINへの参加についての簡単な案内。', faqQ1:'ROKUJINコミュニティとは？', faqA1:'ROKUJIN（六つの魂）は、敬意、誠実さ、冷静さ、相互理解を大切にし、健全で争いの少ない環境でともに成長するコミュニティです。', faqQ2:'正式メンバーになるには？', faqA2:'「ROKUJINに参加」をクリックして公式Discordサーバーに入り、ウェルカムチャンネルの案内を読み、メンバーやAdminに自己紹介してください。', faqQ3:'参加に特別な条件はありますか？', faqA3:'主な条件は、7つのコミュニティルールを守り、成熟した態度を保ち、すべての交流で六つの魂の理念を大切にすることです。',
+      joinEyebrow:'ここから旅が始まる', joinTitle:'『ROKUJIN』の一員になろう。', joinDesc:'Discordコミュニティに参加し、メンバーと出会い、六つの魂の理念を大切にしながらともに成長しましょう。', footerValues:'敬意 · 誠実 · 冷静 · 責任 · 忠誠 · 自制', onlineFallback:'サーバー稼働中 · 参加するには「接続」をクリック', announcementsEmpty:'お知らせはまだありません', announcementsEmptyBody:'新しい情報はここに表示されます。', values:['敬意','誠実','冷静','責任','忠誠','自制']
+    }
+  };
+  const selectors = {
+    heroEyebrow:'.hero .eyebrow', heroTitle:'.hero h1', heroDesc:'.hero-content > p', heroJoin:'.hero .actions .primary', heroDiscover:'.hero .actions .secondary',
+    discordLoading:'#discordOnlineCount', discordConnect:'#discordInviteBtn',
+    structureEyebrow:'#structure .section-head .eyebrow', structureTitle:'#structure .section-head h2', structureDesc:'#structure .section-head p', adminCaption:'.org-caption',
+    aboutEyebrow:'#about .eyebrow', aboutTitle:'#about .section-head h2', aboutDesc:'#about .section-head p', sixSouls:'#about .card h3', sixDesc:'#about .card > p',
+    membersEyebrow:'#members .eyebrow', membersTitle:'#members .section-head h2', membersDesc:'#members .section-head p', membersHeading:'.member-copy h3', membersDesc2:'.member-copy p',
+    newsEyebrow:'#announcements .eyebrow', newsTitle:'#announcements .section-head h2', newsDesc:'#announcements .section-head p',
+    rulesEyebrow:'#rules .eyebrow', rulesTitle:'#rules .section-head h2', rulesDesc:'#rules .section-head p',
+    philosophyEyebrow:'#philosophy .eyebrow', philosophyTitle:'#philosophy .section-head h2', philosophyDesc:'#philosophy .section-head p',
+    faqEyebrow:'#faq .eyebrow', faqTitle:'#faq .section-head h2', faqDesc:'#faq .section-head p',
+    joinEyebrow:'#join .eyebrow', joinTitle:'#join .join h2', joinDesc:'#join .join > p', footerValues:'footer .foot > span:last-child'
+  };
+  const navKeys=['navAbout','navStructure','navMembers','navAnnouncements','navRules','navPhilosophy','navFaq'];
+  const ruleKeys=['rule1','rule2','rule3','rule4','rule5','rule6','rule7'];
+  const faqQ=['faqQ1','faqQ2','faqQ3'], faqA=['faqA1','faqA2','faqA3'];
+  const valueDesc=['respectDesc','honestyDesc','calmDesc','responsibilityDesc','loyaltyDesc','controlDesc'];
+  const valueNames={id:['Hormat','Kejujuran','Ketenangan','Tanggung Jawab','Loyalitas','Pengendalian Diri'],en:['Respect','Honesty','Calmness','Responsibility','Loyalty','Self-Control'],ja:['敬意','誠実','冷静','責任','忠誠','自制']};
+  const originalAnnouncements = document.getElementById('announcementList').innerHTML;
+  function put(selector, value, html=false){const el=document.querySelector(selector);if(el){if(html)el.innerHTML=value;else el.textContent=value;}}
+  function applyLanguage(lang){
+    const t=translations[lang]||translations.id;
+    document.documentElement.lang=lang==='ja'?'ja':lang;
+    document.title=t.pageTitle;
+    Object.entries(selectors).forEach(([key,selector])=>put(selector,t[key],key==='heroTitle'));
+    document.querySelectorAll('.navlinks a').forEach((a,i)=>{const k=navKeys[i];if(k)a.textContent=t[k];else if(a.getAttribute('href')==='#join')a.textContent=t.navJoin;});
+    put('#menuBtn',navLinks.classList.contains('open')?'×':'☰');
+    document.getElementById('menuBtn').setAttribute('aria-label',navLinks.classList.contains('open')?t.menuClose:t.menuOpen);
+    document.getElementById('backToTop').title=t.backTop;document.getElementById('backToTop').setAttribute('aria-label',t.backTop);
+    document.querySelectorAll('.org-node.owner .org-rank').forEach(e=>e.textContent=t.owner);
+    document.querySelectorAll('.org-node.owner small').forEach(e=>e.textContent=t.founder);
+    document.querySelectorAll('.org-branches .org-rank').forEach(e=>e.textContent=t.allies);
+    document.querySelectorAll('.stats .stat span').forEach((e,i)=>e.textContent=[t.coreValues,t.community,t.growth][i]||e.textContent);
+    document.querySelectorAll('.rules-list .rule p').forEach((e,i)=>e.textContent=t[ruleKeys[i]]||e.textContent);
+    document.querySelectorAll('.values-grid .card').forEach((card,i)=>{const h=card.querySelector('h3'),p=card.querySelector('p');if(h)h.textContent=valueNames[lang][i];if(p)p.textContent=t[valueDesc[i]];});
+    document.querySelectorAll('.faq-item').forEach((item,i)=>{const q=item.querySelector('summary'),a=item.querySelector('.faq-answer');if(q)q.textContent=t[faqQ[i]];if(a)a.textContent=t[faqA[i]];});
+    const countSuffix=document.querySelector('.member-number > span:last-child');if(countSuffix)countSuffix.textContent=t.memberSuffix;
+    // Keep the welcome announcement translated only when the default card is still present.
+    const firstNews=document.querySelector('#announcementList article');
+    if(firstNews && firstNews.querySelector('h3')?.textContent==='Welcome to ROKUJIN' || firstNews && firstNews.querySelector('h3')?.textContent==='Selamat datang di ROKUJIN' || firstNews && firstNews.querySelector('h3')?.textContent==='ROKUJINへようこそ'){
+      firstNews.querySelector('h3').textContent=t.welcomeNews;firstNews.querySelector('p').textContent=t.welcomeNewsBody;
+    }
+    document.getElementById('languageSelect').value=lang;
+    try{localStorage.setItem('rokujin-language',lang)}catch(e){}
+    window.rokujinLanguage=lang;
+
+    // Update Ally cards that were created asynchronously from Supabase.
+    document.querySelectorAll('.ally-card .org-rank').forEach(el => {
+      el.textContent = lang === 'id' ? 'Sekutu' : lang === 'ja' ? '同盟' : 'Allies';
+    });
+    document.querySelectorAll('.ally-card .ally-visit').forEach(el => {
+      el.textContent = lang === 'id' ? 'KUNJUNGI ↗' : lang === 'ja' ? 'サイトを見る ↗' : 'VISIT ↗';
+    });
+  }
+  const navLinks=document.getElementById('navLinks');
+  const languageSelect=document.getElementById('languageSelect');
+  let initial='id';try{const saved=localStorage.getItem('rokujin-language');if(saved&&translations[saved])initial=saved}catch(e){}
+  languageSelect.addEventListener('change',e=>applyLanguage(e.target.value));
+  applyLanguage(initial);
+  // Localize live status after each Discord refresh without interfering with the fetched server name.
+  const onlineEl=document.getElementById('discordOnlineCount');
+  const statusObserver=new MutationObserver(()=>{
+    const lang=window.rokujinLanguage||'id',t=translations[lang];
+    const txt=onlineEl.textContent||'';
+    if(txt.includes('Anggota Sedang Online')||txt.includes('Members Online')||txt.includes('オンラインメンバー')){
+      const number=txt.match(/[\d,]+/);if(number){const localized=number[0]+' '+t.discordOnline;if(onlineEl.textContent!==localized)onlineEl.textContent=localized;}
+    } else if(txt.includes('Server Aktif')||txt.includes('Server active')||txt.includes('サーバー稼働中')) {if(onlineEl.textContent!==t.onlineFallback)onlineEl.textContent=t.onlineFallback;}
+  });
+  statusObserver.observe(onlineEl,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+
+
+<script>
+/* ROKUJIN V9: branded transition for internal section navigation */
+(() => {
+  const overlay = document.getElementById('rokujinTransition');
+  if (!overlay) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let transitioning = false;
+  const fadeMs = reduceMotion ? 0 : 360;
+  const totalMs = reduceMotion ? 0 : 760;
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    if (transitioning) return;
+    transitioning = true;
+
+    const nav = document.getElementById('navLinks');
+    const menu = document.getElementById('menuBtn');
+    if (nav && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      if (menu) {
+        menu.textContent = '☰';
+        menu.setAttribute('aria-expanded', 'false');
+        const lang = window.rokujinLanguage || 'id';
+        menu.setAttribute('aria-label', lang === 'ja' ? 'メニューを開く' : lang === 'en' ? 'Open menu' : 'Buka menu');
+      }
+    }
+
+    overlay.classList.remove('is-active');
+    void overlay.offsetWidth;
+    overlay.classList.add('is-active');
+    window.setTimeout(() => {
+      if (window.location.hash !== hash) history.pushState(null, '', hash);
+      target.scrollIntoView({behavior: reduceMotion ? 'auto' : 'instant', block: 'start'});
+    }, fadeMs);
+    window.setTimeout(() => {
+      overlay.classList.remove('is-active');
+      transitioning = false;
+    }, totalMs);
+  });
+})();
+</script>
+
+
+<script>
+(async function applyRokujinBranding(){
+ try{
+  if(!window.supabase||!window.ROKUJIN_SUPABASE_URL||!window.ROKUJIN_SUPABASE_KEY)return;
+  const client=window.supabase.createClient(window.ROKUJIN_SUPABASE_URL,window.ROKUJIN_SUPABASE_KEY);
+  const {data,error}=await client.from('brand_assets').select('asset_key,public_url');if(error||!data)return;
+  const assets=Object.fromEntries(data.map(x=>[x.asset_key,x.public_url]));
+  if(assets.header){const img=document.getElementById('headerBrandLogo');img.src=assets.header;img.style.display='inline-block';document.getElementById('headerBrandFallback').style.display='none';}
+  if(assets.favicon){const link=document.getElementById('rokujinFavicon');link.href=assets.favicon;link.type=assets.favicon.toLowerCase().includes('.svg')?'image/svg+xml':'image/png';}
+  if(assets.loading){const img=document.getElementById('loadingBrandLogo');img.src=assets.loading;img.style.display='block';document.getElementById('loadingBrandFallback').style.display='none';}
+ }catch(e){console.warn('Branding settings unavailable:',e);}
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="4915768b-dc83-4452-a253-bf988a567b4d" data-app-host="app.netlify.com" data-account-tier="free"></script>
